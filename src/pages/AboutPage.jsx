@@ -23,6 +23,16 @@ import batchPasteurizerRealImg from '../assets/batch-milk-pasteurizer-dairy-jay-
 import khoyaMachineRealImg from '../assets/Khoya-Making-Machine-200-Ltr-jay-ambe.png';
 import milkProcessingPlantRealImg from '../assets/milk-processing-plant-jay-ambe.png';
 import teamFounderImg from '../assets/team_founder_director.jpg';
+import venusJoshiImg from '../assets/teammembers/Venus_Bhadreshh_Joshi_portrait.png';
+import nishaPatelImg from '../assets/teammembers/Nisha_Patel_portrait.png';
+import vijayParmarImg from '../assets/teammembers/Vijay_Parmar_portrait.png';
+import rajbaSolankiImg from '../assets/teammembers/Rajba_Solanki_portrait.png';
+import rahulJadavImg from '../assets/teammembers/Rahul_Jadav_portrait.png';
+import meghaImg from '../assets/teammembers/Megha_portrait.png';
+import dankeshImg from '../assets/teammembers/Dankesh_portrait.png';
+import bhailalImg from '../assets/teammembers/Bhailal_portrait.png';
+import abhishekImg from '../assets/teammembers/Abhishek_portrait.png';
+import kiranJoshiImg from '../assets/teammembers/Kiran_Joshi_portrait.png';
 import factoryViewImg from '../assets/factory_view.png';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +40,9 @@ gsap.registerPlugin(ScrollTrigger);
 function AboutPage() {
   const navigate = useNavigate();
   const [teamViewTab, setTeamViewTab] = useState('leadership');
+  const [deptFilter, setDeptFilter] = useState('all');
+  const [expandedPillarNum, setExpandedPillarNum] = useState(null);
+  const [expandedDeptMemberId, setExpandedDeptMemberId] = useState(null);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
 
   const milestones = [
@@ -86,44 +99,131 @@ function AboutPage() {
   ];
 
   const founder = {
-    name: 'Amrutbhai Patel',
-    role: 'Founder & Managing Director',
-    tenure: 'Founded 2006 • 20+ Years Industry Experience',
-    image: teamFounderImg,
-    quote: "Precision in sanitary stainless manufacturing isn't merely about meeting specifications; it is about guaranteeing zero contamination, lasting operational peace of mind, and unwavering integrity for the food and dairy industries we serve.",
-    bio: "Under Amrutbhai's vision since 2006, Jay AMBE Industries has expanded from a regional can-making workshop into an 8,400 sq. metre modern engineering campus, trusted by leading dairy plants, food brands, and export partners worldwide."
+    name: 'Venus Bhadreshh Joshi',
+    role: 'Chief Operating Officer',
+    badge: 'CHIEF OPERATING OFFICER',
+    tenure: 'Executive Leadership • Operations & Export Development',
+    image: venusJoshiImg,
+    imgPosition: 'center 15%',
+    quote: "Leads AMBE’s operations, business growth and export development.",
+    bio: "Venus Bhadreshh Joshi leads day-to-day operations at Jay AMBE Industries and develops its business in India and overseas. With a background in commerce, he works where customer requirements, commercial decisions and manufacturing meet. He brings sales and production into the same discussion early so that product specifications, quantities and delivery commitments are clear before an order moves to the shop floor. He also leads AMBE’s export development, working with overseas buyers and distribution partners on product selection, technical requirements, quotations and shipment planning."
   };
 
   const leadershipPillars = [
     {
       num: '01',
-      role: 'Chief Technical Officer & Head of CAD/R&D',
-      name: 'Rajesh Patel',
-      desc: 'Directs our 12-member engineering division specializing in SolidWorks 3D drafting, finite element analysis (FEA), dimple-jacket thermal dynamics, and custom ASME sanitary vessel blueprints.',
-      tags: ['SolidWorks 3D CAD', 'Thermal Engineering', 'ASME Vessels']
+      role: 'Founder & Chairman',
+      name: 'Bhadreshh S. Joshi',
+      image: teamFounderImg,
+      desc: 'Founder of Jay AMBE Industries and mentor to its leadership team.',
+      fullBio: 'Bhadreshh S. Joshi laid the foundation for Jay AMBE Industries in Kalol, Gujarat. He helped shape the company’s approach to manufacturing around three priorities that continue to guide its work today: making equipment suited to the customer’s application, keeping commitments and building relationships that last. These priorities have carried through as AMBE’s range has grown to include milk collection and handling equipment, dairy processing equipment and vessels for institutional food service. As Chairman, he guides the company’s long-term direction and mentors its leadership team. He brings the founder’s perspective to decisions about manufacturing capacity, customer relationships and the opportunities AMBE chooses to pursue.',
+      tags: ['Founder & Chairman', 'Strategic Mentorship', 'Kalol Campus']
     },
     {
       num: '02',
-      role: 'Chief Metallurgist & Head of Quality Assurance',
-      name: 'Dr. Hasmukh Shah',
-      desc: 'Oversees spectro-chemical alloy grade verification (SS304/SS316L), surface roughness profilometer audits (Ra < 0.4 µm), dye-penetrant testing, and hydrostatic pressure testing.',
-      tags: ['Spectro Alloy QA', 'Ra < 0.4µm Mirror Finish', 'Hydrostatic Testing']
-    },
-    {
-      num: '03',
-      role: 'Chief Works Manager & Head of Fabrication',
-      name: 'Vikramaditya Solanki',
-      desc: 'Manages factory floor fabrication across our 8,400 sq. m Kalol plant, supervising 18 certified argon TIG welders, hydraulic plate-bending rolls, and rotary seam polishing bays.',
-      tags: ['Argon TIG Purging', 'Hydraulic Plate Rolling', 'ASME Sec IX']
-    },
-    {
-      num: '04',
-      role: 'Director of International Trade & Logistics',
-      name: 'Sneha Trivedi',
-      desc: 'Coordinates fumigated seaworthy wooden crating, moisture-barrier lashing, and maritime container dispatches across Mundra and Nhava Sheva ports to 15+ countries.',
-      tags: ['Global Sea Freight', 'Seaworthy Crating', '15+ Export Nations']
+      role: 'Senior Manager',
+      name: 'Nisha Patel',
+      image: nishaPatelImg,
+      desc: 'Coordinates work across departments and keeps priorities moving.',
+      fullBio: 'Nisha Patel helps translate AMBE’s operating priorities into work that teams can act on. She coordinates across sales, accounts, production and dispatch, keeping track of commitments that depend on several people and following up where a decision, update or action is pending. An order can be confirmed by sales while a specification, payment update or dispatch date is still being resolved. Nisha’s role is to bring those pieces together so each department knows what it can proceed with and what needs attention. By keeping actions and responsibilities clear, she helps the team spot delays early and give customers a more reliable account of where their orders stand.',
+      tags: ['Operations Coordination', 'Order Delivery', 'Cross-Department Alignment']
     }
   ];
+
+  const teamDepartmentMembers = [
+    {
+      id: 'vijay-parmar',
+      dept: 'sales',
+      deptLabel: 'Sales & BD',
+      role: 'Business Development Executive',
+      name: 'Vijay Parmar',
+      image: vijayParmarImg,
+      desc: 'Builds new customer relationships and develops sales opportunities.',
+      fullBio: 'Vijay Parmar works with prospective customers to understand what they need and where AMBE’s equipment can fit into their operations. The conversation starts with the application, whether the customer is equipping a milk collection centre, adding dairy processing capacity or sourcing stainless-steel vessels for an institutional kitchen. He introduces customers to the relevant product range, follows up on opportunities and brings in AMBE’s sales or technical colleagues when a requirement needs closer discussion. His role is to develop the initial relationship and gather enough information for AMBE to respond with a proposal grounded in the customer’s actual requirements.',
+      tags: ['Customer Relations', 'Dairy Proposals', 'Sales Development']
+    },
+    {
+      id: 'rajba-solanki',
+      dept: 'sales',
+      deptLabel: 'Sales & BD',
+      role: 'Sales Coordinator',
+      name: 'Rajba Solanki',
+      image: rajbaSolankiImg,
+      desc: 'Coordinates enquiries, quotations and customer updates.',
+      fullBio: 'Rajba Solanki helps customers move from an initial enquiry to a clear quotation and a well-defined order. She gathers the details the AMBE team needs to respond, including the intended use, product capacity, quantity, configuration and expected delivery schedule. Where an enquiry needs technical clarification, she coordinates with the relevant colleagues before the quotation is finalised. Once an order is confirmed, Rajba carries the agreed details forward to the people handling production and dispatch. She also follows up on quotations, answers routine order queries and communicates updates to customers. Her work helps preserve the details that can easily get lost between an initial conversation and the day an order is dispatched.',
+      tags: ['Quotations & Enquiries', 'Client Follow-ups', 'Order Details']
+    },
+    {
+      id: 'rahul-jadav',
+      dept: 'accounts',
+      deptLabel: 'Accounts & Dispatch',
+      role: 'Accounts',
+      name: 'Rahul Jadav',
+      image: rahulJadavImg,
+      desc: 'Handles accounting records, reconciliations and payment follow-ups.',
+      fullBio: 'Rahul Jadav supports AMBE’s day-to-day accounting, with a focus on transaction records, reconciliations and payment follow-ups. He helps the team establish what has been invoiced, what has been received and which entries or balances need clarification. His role often involves working with colleagues outside accounts. A receipt may need to be matched to an invoice, or the commercial team may need to confirm the payment position on an order. Rahul helps trace those questions back to the relevant records so the team can resolve them with a clear account of the transaction.',
+      tags: ['Accounting Records', 'Reconciliations', 'Payment Tracking']
+    },
+    {
+      id: 'megha',
+      dept: 'accounts',
+      deptLabel: 'Accounts & Dispatch',
+      role: 'Accounts',
+      name: 'Megha',
+      image: meghaImg,
+      desc: 'Maintains accounts documentation and supports daily record-keeping.',
+      fullBio: 'Megha supports AMBE’s accounts team by keeping invoices, entries and supporting documents organised. Her work makes it easier to retrieve the relevant records when the team needs to verify a transaction, review an entry or respond to a query. A single account query can involve several documents created at different stages of an order. Megha’s attention to how those records are filed and maintained helps colleagues follow the full transaction and identify any information still needed. Her work supports routine accounts checks and gives the team an accessible record to refer back to.',
+      tags: ['Accounts Records', 'Invoice Filing', 'Audit Documentation']
+    },
+    {
+      id: 'dankesh',
+      dept: 'manufacturing',
+      deptLabel: 'Manufacturing',
+      role: 'Plant Operations',
+      name: 'Dankesh',
+      image: dankeshImg,
+      desc: 'Works with the shop-floor team on stainless-steel equipment production.',
+      fullBio: 'Dankesh contributes to the shop-floor work behind AMBE’s equipment. The plant handles products ranging from milk cans and handling vessels to larger dairy and food-handling equipment, with different production requirements depending on the configuration and quantity ordered. He works alongside the manufacturing team as orders progress through the facility. His contribution is part of the coordinated effort needed to handle different product runs and complete the work planned for each order.',
+      tags: ['Shop-Floor Fabrication', 'Dairy Vessels', 'Equipment Assembly']
+    },
+    {
+      id: 'bhailal',
+      dept: 'manufacturing',
+      deptLabel: 'Manufacturing',
+      role: 'Plant Operations',
+      name: 'Bhailal',
+      image: bhailalImg,
+      desc: 'Supports daily production at AMBE’s Kalol facility.',
+      fullBio: 'Bhailal works with the plant team that manufactures AMBE’s stainless-steel dairy and food-handling equipment. He contributes to the daily production work scheduled at Kalol, where the team may be handling orders for different products, capacities and quantities at the same time. His work helps the team carry out the day’s production plan alongside the other people involved in each order. That coordination matters when products are at different stages of manufacture and one stage needs to be completed before the next can begin.',
+      tags: ['Daily Production', 'Kalol Plant Operations', 'Production Runs']
+    },
+    {
+      id: 'abhishek-kanojiya',
+      dept: 'manufacturing',
+      deptLabel: 'Manufacturing & Dispatch',
+      role: 'Dispatch & Reporting',
+      name: 'Abhishek Kanojiya',
+      image: abhishekImg,
+      desc: 'Coordinates dispatches and reports on order and shipment status.',
+      fullBio: 'Abhishek Kanojiya coordinates the transition from finished production to dispatch. He follows up on order readiness, helps align dispatch schedules with delivery commitments and communicates shipment updates to colleagues handling the order. When readiness or scheduling changes, he helps make sure the people coordinating the delivery have the latest information. He also prepares reports that show which orders are ready, which have been dispatched and which require further action. Those reports help production, sales and management work from the same order status and support timely updates to customers.',
+      tags: ['Dispatch Coordination', 'Shipment Tracking', 'Readiness Reporting']
+    },
+    {
+      id: 'kiran-joshi',
+      dept: 'manufacturing',
+      deptLabel: 'Manufacturing & Stores',
+      role: 'Stores',
+      name: 'Kiran Joshi',
+      image: kiranJoshiImg,
+      desc: 'Supports material receiving, stock coordination and day-to-day production requirements.',
+      fullBio: 'Kiran Joshi is part of the Stores team at Jay AMBE Industries’ manufacturing facility in Kalol, Gujarat. His work connects incoming materials with the needs of the shop floor. He supports the receipt and organisation of materials and helps make stock available to the production team as it manufactures AMBE’s dairy and food-handling equipment. His role also helps the team keep track of what is in stock and what needs replenishment. When several orders are in production at once, clear stock information helps colleagues plan upcoming work and flag shortages early. Through his work in Stores, Kiran helps keep day-to-day manufacturing moving.',
+      tags: ['Stores & Materials', 'Stock Coordination', 'Inventory Flow']
+    }
+  ];
+
+  const filteredDeptMembers = deptFilter === 'all'
+    ? teamDepartmentMembers
+    : teamDepartmentMembers.filter((m) => m.dept === deptFilter);
 
   const workforceDivisions = [
     {
@@ -855,10 +955,10 @@ function AboutPage() {
           <div className="team-minimal-header">
             <span className="text-label-caps accent-red">LEADERSHIP & CRAFTSMANSHIP</span>
             <h2 className="section-headline-lg team-minimal-title">
-              The Minds Behind Every Sanitary Seam
+              Meet the AMBE Team
             </h2>
             <p className="team-minimal-desc">
-              Guided by hands-on engineering leadership, certified metallurgical standards, and over 120 skilled fabricators across our 8,400 m² Kalol plant.
+              At Jay AMBE Industries, every order brings together people who understand the customer’s requirements, plan the work, manufacture the equipment and see it through to dispatch. Meet the team behind our stainless-steel dairy and food-handling equipment, manufactured in Kalol, Gujarat.
             </p>
             {/* Minimal Tab Switcher */}
             <div className="team-minimal-tab-bar" role="tablist" aria-label="Team Views">
@@ -905,8 +1005,9 @@ function AboutPage() {
                     src={founder.image} 
                     alt={founder.name} 
                     className="team-minimal-founder-img" 
+                    style={{ objectPosition: founder.imgPosition || 'center 15%' }}
                   />
-                  <div className="team-minimal-founder-badge">FOUNDER &amp; MANAGING DIRECTOR</div>
+                  <div className="team-minimal-founder-badge">{founder.badge || 'CHIEF OPERATING OFFICER'}</div>
                 </div>
                 <div className="team-minimal-founder-details">
                   <h3 className="team-minimal-founder-name">{founder.name}</h3>
@@ -924,15 +1025,33 @@ function AboutPage() {
               <div className="team-minimal-pillars-col">
                 {leadershipPillars.map((pillar) => (
                   <div key={pillar.num} className="team-minimal-pillar-card">
-                    <div className="team-minimal-pillar-num">{pillar.num}</div>
+                    <div className="team-minimal-pillar-left">
+                      <div className="team-minimal-pillar-num">{pillar.num}</div>
+                      {pillar.image && (
+                        <img 
+                          src={pillar.image} 
+                          alt={pillar.name} 
+                          className="team-minimal-pillar-avatar" 
+                        />
+                      )}
+                    </div>
                     <div className="team-minimal-pillar-content">
                       <span className="team-minimal-pillar-role">{pillar.role}</span>
                       <h4 className="team-minimal-pillar-name">{pillar.name}</h4>
-                      <p className="team-minimal-pillar-desc">{pillar.desc}</p>
+                      <p className="team-minimal-pillar-desc">
+                        {expandedPillarNum === pillar.num ? pillar.fullBio : pillar.desc}
+                      </p>
                       <div className="team-minimal-pillar-tags">
                         {pillar.tags.map((tag, idx) => (
                           <span key={idx} className="team-minimal-tag">{tag}</span>
                         ))}
+                        <button 
+                          type="button"
+                          className="team-minimal-bio-toggle"
+                          onClick={() => setExpandedPillarNum(expandedPillarNum === pillar.num ? null : pillar.num)}
+                        >
+                          {expandedPillarNum === pillar.num ? 'Show Less ↑' : 'Full Bio ↓'}
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -943,6 +1062,89 @@ function AboutPage() {
           ) : (
             /* Whole Team & Plant Workforce Grid */
             <div className="team-workforce-container">
+              {/* Department Teams Section */}
+              <div className="team-dept-section">
+                <div className="team-dept-header">
+                  <div className="team-dept-header-text">
+                    <span className="team-dept-tag">OUR TEAMS ACROSS DEPARTMENTS</span>
+                    <h3 className="team-dept-title">Sales, Accounts, Manufacturing &amp; Stores</h3>
+                    <p className="team-dept-subtitle">
+                      Every order is driven by professionals coordinating client requirements, accounting precision, shop-floor fabrication, and dispatch schedules.
+                    </p>
+                  </div>
+
+                  {/* Filter Pills */}
+                  <div className="team-dept-filter-bar" role="tablist">
+                    <button 
+                      type="button" 
+                      className={`team-dept-filter-btn ${deptFilter === 'all' ? 'active' : ''}`}
+                      onClick={() => setDeptFilter('all')}
+                    >
+                      All Members ({teamDepartmentMembers.length})
+                    </button>
+                    <button 
+                      type="button" 
+                      className={`team-dept-filter-btn ${deptFilter === 'sales' ? 'active' : ''}`}
+                      onClick={() => setDeptFilter('sales')}
+                    >
+                      Sales &amp; BD (2)
+                    </button>
+                    <button 
+                      type="button" 
+                      className={`team-dept-filter-btn ${deptFilter === 'accounts' ? 'active' : ''}`}
+                      onClick={() => setDeptFilter('accounts')}
+                    >
+                      Accounts &amp; Dispatch (2)
+                    </button>
+                    <button 
+                      type="button" 
+                      className={`team-dept-filter-btn ${deptFilter === 'manufacturing' ? 'active' : ''}`}
+                      onClick={() => setDeptFilter('manufacturing')}
+                    >
+                      Manufacturing &amp; Stores (4)
+                    </button>
+                  </div>
+                </div>
+
+                {/* Department Member Cards Grid */}
+                <div className="team-dept-grid">
+                  {filteredDeptMembers.map((member) => (
+                    <div key={member.id} className="team-dept-card">
+                      <div className="team-dept-img-wrap">
+                        <img 
+                          src={member.image} 
+                          alt={member.name} 
+                          className="team-dept-img" 
+                        />
+                        <div className="team-dept-img-overlay"></div>
+                        <span className="team-dept-badge">{member.deptLabel}</span>
+                      </div>
+                      <div className="team-dept-body">
+                        <span className="team-dept-role">{member.role}</span>
+                        <h4 className="team-dept-name">{member.name}</h4>
+                        <p className="team-dept-desc">
+                          {expandedDeptMemberId === member.id ? member.fullBio : member.desc}
+                        </p>
+                        <div className="team-dept-footer">
+                          <div className="team-dept-tags">
+                            {member.tags.slice(0, 2).map((tag, idx) => (
+                              <span key={idx} className="team-minimal-tag">{tag}</span>
+                            ))}
+                          </div>
+                          <button 
+                            type="button"
+                            className="team-minimal-bio-toggle"
+                            onClick={() => setExpandedDeptMemberId(expandedDeptMemberId === member.id ? null : member.id)}
+                          >
+                            {expandedDeptMemberId === member.id ? 'Show Less ↑' : 'Full Bio ↓'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Plant Floor & Team Overview Banner */}
               <div className="team-workforce-panorama-card">
                 <div className="team-workforce-panorama-img-wrap">
