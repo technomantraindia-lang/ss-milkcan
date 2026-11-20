@@ -369,8 +369,6 @@ function HomePage() {
       const prevText = prevSlideRef.current !== null ? `.slide-${prevSlideRef.current}` : null;
       const activeBg = `.bg-${currentHeroSlide}`;
       const prevBg = prevSlideRef.current !== null ? `.bg-${prevSlideRef.current}` : null;
-      const activeSpec = `.spec-${currentHeroSlide}`;
-      const prevSpec = prevSlideRef.current !== null ? `.spec-${prevSlideRef.current}` : null;
 
       if (prevSlideRef.current === null || prevSlideRef.current === currentHeroSlide) {
         // Initial setup
@@ -390,7 +388,7 @@ function HomePage() {
           .to(`${activeText} .hero-line`, { opacity: 1, yPercent: 0, duration: 0.9, stagger: 0.14, ease: 'power3.out' }, 0.58)
           .to(`${activeText} .hero-description`, { opacity: 1, y: 0, duration: 0.65 }, 1.08)
           .to(`${activeText} .hero-action`, { opacity: 1, y: 0, duration: 0.55, stagger: 0.1 }, 1.18)
-          .to(activeSpec, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.75 }, 1.28)
+          .to('.hero-spec-card', { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.75 }, 1.28)
           .to('.hero-slide-dots, .vort-scroll-indicator', { opacity: 1, y: 0, duration: 0.5 }, 1.4);
 
         prevSlideRef.current = currentHeroSlide;
@@ -400,22 +398,19 @@ function HomePage() {
           .to(`${prevText} .hero-line`, { y: -20, opacity: 0, duration: 0.4, stagger: 0.05 }, 0)
           .to(`${prevText} .hero-description`, { y: -10, opacity: 0, duration: 0.4 }, 0)
           .to(`${prevText} .hero-action`, { y: -8, opacity: 0, duration: 0.4 }, 0)
-          .to(prevSpec, { x: 25, opacity: 0, duration: 0.4 }, 0)
-          .to(prevBg, { scale: 1.03, opacity: 0, duration: 0.5 }, 0)
+          .to(prevBg, { scale: 1.03, opacity: 0, duration: 0.5 }, 0);
           
         gsap.set(activeBg, { opacity: 0, scale: 1.05 });
         gsap.set(`${activeText} .hero-eyebrow`, { opacity: 0, yPercent: 120, y: 0 });
         gsap.set(`${activeText} .hero-line`, { opacity: 0, yPercent: 115, y: 0 });
         gsap.set(`${activeText} .hero-description`, { opacity: 0, y: 20 });
         gsap.set(`${activeText} .hero-action`, { opacity: 0, y: 14 });
-        gsap.set(activeSpec, { opacity: 0, x: 30, filter: 'blur(8px)' });
 
         tl.to(activeBg, { opacity: 1, scale: 1, duration: 1 }, 0.3)
           .to(`${activeText} .hero-eyebrow`, { opacity: 1, yPercent: 0, duration: 0.7 }, 0.4)
           .to(`${activeText} .hero-line`, { opacity: 1, yPercent: 0, duration: 0.8, stagger: 0.1 }, 0.5)
           .to(`${activeText} .hero-description`, { opacity: 1, y: 0, duration: 0.6 }, 0.7)
-          .to(`${activeText} .hero-action`, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.8)
-          .to(activeSpec, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.75 }, 0.9);
+          .to(`${activeText} .hero-action`, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.8);
 
         prevSlideRef.current = currentHeroSlide;
       }
@@ -797,26 +792,21 @@ function HomePage() {
               </div>
             </div>
 
-            {heroSlides.map((_, index) => (
-              <div 
-                key={`spec-${index}`}
-                className={`vort-metric-card hero-spec-card spec-${index}`} 
-                style={{ 
-                  pointerEvents: currentHeroSlide === index ? 'auto' : 'none'
-                }}
-              >
+            {/* Single dynamic Hero Metric Card (prevents stacking / text collisions) */}
+            <div className="vort-metric-card hero-spec-card" aria-live="polite">
+              <div key={currentHeroSlide} className="hero-spec-content">
                 <span className="vort-metric-value">
-                  {index === 0 ? 'SS 304 / 316' : index === 1 ? 'Ra < 0.4 µm' : '100% Custom'}
+                  {currentHeroSlide === 0 ? 'SS 304 / 316' : currentHeroSlide === 1 ? 'Ra < 0.4 µm' : '100% Custom'}
                 </span>
                 <p className="vort-metric-desc">
-                  {index === 0 
+                  {currentHeroSlide === 0 
                     ? 'Engineered for sanitation & corrosion resistance' 
-                    : index === 1 
+                    : currentHeroSlide === 1 
                     ? 'Mirror-polished finishing to eliminate micro-crevices' 
                     : 'Vessels custom fabricated around exact specifications'}
                 </p>
               </div>
-            ))}
+            </div>
             
             <button 
               type="button"

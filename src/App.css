@@ -730,6 +730,12 @@ html.lenis body {
   pointer-events: auto;
 }
 
+.vort-hero-slide-text.inactive {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .hero-eyebrow-mask {
   display: block;
   overflow: hidden;
@@ -897,30 +903,52 @@ html.lenis body {
   position: absolute;
   right: 80px;
   bottom: 120px;
-  width: 280px;
-  padding: 32px;
-  background: rgba(20, 30, 35, 0.4);
+  width: 290px;
+  padding: 28px 30px;
+  background: rgba(20, 30, 35, 0.55);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 10;
+}
+
+@keyframes heroSpecFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-spec-content {
+  animation: heroSpecFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .vort-metric-value {
   display: block;
   font-family: var(--font-headline);
-  font-size: 36px;
-  font-weight: 400;
+  font-size: 34px;
+  font-weight: 700;
   color: #ffffff;
   margin-bottom: 8px;
-  line-height: 1;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .vort-metric-desc {
   font-family: var(--font-body);
-  font-size: 14px;
-  color: #cccccc;
+  font-size: 13.5px;
+  color: #dddddd;
   line-height: 1.5;
+  margin: 0;
 }
 
 .vort-scroll-indicator {
