@@ -41,7 +41,7 @@ function AboutPage() {
   const navigate = useNavigate();
   const [teamViewTab, setTeamViewTab] = useState('leadership');
   const [deptFilter, setDeptFilter] = useState('all');
-  const [expandedPillarNum, setExpandedPillarNum] = useState(null);
+  const [expandedLeaderId, setExpandedLeaderId] = useState(null);
   const [expandedDeptMemberId, setExpandedDeptMemberId] = useState(null);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
 
@@ -98,34 +98,47 @@ function AboutPage() {
     }
   ];
 
-  const founder = {
-    name: 'Venus Bhadreshh Joshi',
-    role: 'Chief Operating Officer',
-    badge: 'CHIEF OPERATING OFFICER',
-    tenure: 'Executive Leadership • Operations & Export Development',
-    image: venusJoshiImg,
-    imgPosition: 'center 15%',
-    quote: "Leads AMBE’s operations, business growth and export development.",
-    bio: "Venus Bhadreshh Joshi leads day-to-day operations at Jay AMBE Industries and develops its business in India and overseas. With a background in commerce, he works where customer requirements, commercial decisions and manufacturing meet. He brings sales and production into the same discussion early so that product specifications, quantities and delivery commitments are clear before an order moves to the shop floor. He also leads AMBE’s export development, working with overseas buyers and distribution partners on product selection, technical requirements, quotations and shipment planning."
-  };
-
-  const leadershipPillars = [
+  const coreLeadership = [
     {
+      id: 'bhadreshh-joshi',
       num: '01',
-      role: 'Founder & Chairman',
       name: 'Bhadreshh S. Joshi',
+      role: 'Founder & Chairman',
+      badge: 'FOUNDER & CHAIRMAN',
+      tenure: 'Founder & Strategic Mentor • Since 2006',
       image: teamFounderImg,
-      desc: 'Founder of Jay AMBE Industries and mentor to its leadership team.',
-      fullBio: 'Bhadreshh S. Joshi laid the foundation for Jay AMBE Industries in Kalol, Gujarat. He helped shape the company’s approach to manufacturing around three priorities that continue to guide its work today: making equipment suited to the customer’s application, keeping commitments and building relationships that last. These priorities have carried through as AMBE’s range has grown to include milk collection and handling equipment, dairy processing equipment and vessels for institutional food service. As Chairman, he guides the company’s long-term direction and mentors its leadership team. He brings the founder’s perspective to decisions about manufacturing capacity, customer relationships and the opportunities AMBE chooses to pursue.',
+      imgPosition: 'center 15%',
+      quote: "Suited to the application, keeping commitments and building relationships that last.",
+      desc: "Founder of Jay AMBE Industries and mentor to its leadership team.",
+      fullBio: "Bhadreshh S. Joshi laid the foundation for Jay AMBE Industries in Kalol, Gujarat. He helped shape the company’s approach to manufacturing around three priorities that continue to guide its work today: making equipment suited to the customer’s application, keeping commitments and building relationships that last. These priorities have carried through as AMBE’s range has grown to include milk collection and handling equipment, dairy processing equipment and vessels for institutional food service. As Chairman, he guides the company’s long-term direction and mentors its leadership team. He brings the founder’s perspective to decisions about manufacturing capacity, customer relationships and the opportunities AMBE chooses to pursue.",
       tags: ['Founder & Chairman', 'Strategic Mentorship', 'Kalol Campus']
     },
     {
+      id: 'venus-joshi',
       num: '02',
-      role: 'Senior Manager',
+      name: 'Venus Bhadreshh Joshi',
+      role: 'Chief Operating Officer',
+      badge: 'CHIEF OPERATING OFFICER',
+      tenure: 'Executive Leadership • Operations & Export',
+      image: venusJoshiImg,
+      imgPosition: 'center 15%',
+      quote: "Leads AMBE’s operations, business growth and export development.",
+      desc: "Leads day-to-day operations at Jay AMBE Industries and develops its business in India and overseas.",
+      fullBio: "Venus Bhadreshh Joshi leads day-to-day operations at Jay AMBE Industries and develops its business in India and overseas. With a background in commerce, he works where customer requirements, commercial decisions and manufacturing meet. He brings sales and production into the same discussion early so that product specifications, quantities and delivery commitments are clear before an order moves to the shop floor. He also leads AMBE’s export development, working with overseas buyers and distribution partners on product selection, technical requirements, quotations and shipment planning.",
+      tags: ['Operations & Growth', 'Export Development', 'Commercial & Production']
+    },
+    {
+      id: 'nisha-patel',
+      num: '03',
       name: 'Nisha Patel',
+      role: 'Senior Manager',
+      badge: 'SENIOR MANAGER',
+      tenure: 'Operations Coordination & Alignment',
       image: nishaPatelImg,
-      desc: 'Coordinates work across departments and keeps priorities moving.',
-      fullBio: 'Nisha Patel helps translate AMBE’s operating priorities into work that teams can act on. She coordinates across sales, accounts, production and dispatch, keeping track of commitments that depend on several people and following up where a decision, update or action is pending. An order can be confirmed by sales while a specification, payment update or dispatch date is still being resolved. Nisha’s role is to bring those pieces together so each department knows what it can proceed with and what needs attention. By keeping actions and responsibilities clear, she helps the team spot delays early and give customers a more reliable account of where their orders stand.',
+      imgPosition: 'center 12%',
+      quote: "Coordinates work across departments and keeps priorities moving reliably.",
+      desc: "Coordinates work across departments and keeps priorities moving.",
+      fullBio: "Nisha Patel helps translate AMBE’s operating priorities into work that teams can act on. She coordinates across sales, accounts, production and dispatch, keeping track of commitments that depend on several people and following up where a decision, update or action is pending. An order can be confirmed by sales while a specification, payment update or dispatch date is still being resolved. Nisha’s role is to bring those pieces together so each department knows what it can proceed with and what needs attention. By keeping actions and responsibilities clear, she helps the team spot delays early and give customers a more reliable account of where their orders stand.",
       tags: ['Operations Coordination', 'Order Delivery', 'Cross-Department Alignment']
     }
   ];
@@ -995,69 +1008,52 @@ function AboutPage() {
           </div>
 
           {teamViewTab === 'leadership' ? (
-            /* Minimal 2-Column Showcase */
+            /* Equal 3-Card Core Leadership Grid */
             <div className="team-minimal-grid">
-              
-              {/* Left: Founder Spotlight */}
-              <div className="team-minimal-founder-card">
-                <div className="team-minimal-founder-img-box">
-                  <img 
-                    src={founder.image} 
-                    alt={founder.name} 
-                    className="team-minimal-founder-img" 
-                    style={{ objectPosition: founder.imgPosition || 'center 15%' }}
-                  />
-                  <div className="team-minimal-founder-badge">{founder.badge || 'CHIEF OPERATING OFFICER'}</div>
-                </div>
-                <div className="team-minimal-founder-details">
-                  <h3 className="team-minimal-founder-name">{founder.name}</h3>
-                  <div className="team-minimal-founder-tenure">{founder.tenure}</div>
-                  <blockquote className="team-minimal-founder-quote">
-                    "{founder.quote}"
-                  </blockquote>
-                  <p className="team-minimal-founder-bio">
-                    {founder.bio}
-                  </p>
-                </div>
-              </div>
-
-              {/* Right: Key Engineering Leadership Pillars */}
-              <div className="team-minimal-pillars-col">
-                {leadershipPillars.map((pillar) => (
-                  <div key={pillar.num} className="team-minimal-pillar-card">
-                    <div className="team-minimal-pillar-left">
-                      <div className="team-minimal-pillar-num">{pillar.num}</div>
-                      {pillar.image && (
-                        <img 
-                          src={pillar.image} 
-                          alt={pillar.name} 
-                          className="team-minimal-pillar-avatar" 
-                        />
-                      )}
-                    </div>
-                    <div className="team-minimal-pillar-content">
-                      <span className="team-minimal-pillar-role">{pillar.role}</span>
-                      <h4 className="team-minimal-pillar-name">{pillar.name}</h4>
-                      <p className="team-minimal-pillar-desc">
-                        {expandedPillarNum === pillar.num ? pillar.fullBio : pillar.desc}
-                      </p>
-                      <div className="team-minimal-pillar-tags">
-                        {pillar.tags.map((tag, idx) => (
+              {coreLeadership.map((leader) => (
+                <div key={leader.id} className="team-minimal-card">
+                  <div className="team-minimal-card-img-box">
+                    <img 
+                      src={leader.image} 
+                      alt={leader.name} 
+                      className="team-minimal-card-img" 
+                      style={{ objectPosition: leader.imgPosition || 'center 15%' }}
+                    />
+                    <div className="team-minimal-card-img-overlay"></div>
+                    <span className="team-minimal-card-num">{leader.num}</span>
+                    <div className="team-minimal-card-badge">{leader.badge}</div>
+                  </div>
+                  
+                  <div className="team-minimal-card-body">
+                    <span className="team-minimal-card-role">{leader.role}</span>
+                    <h3 className="team-minimal-card-name">{leader.name}</h3>
+                    <div className="team-minimal-card-tenure">{leader.tenure}</div>
+                    
+                    <blockquote className="team-minimal-card-quote">
+                      "{leader.quote}"
+                    </blockquote>
+                    
+                    <p className="team-minimal-card-desc">
+                      {expandedLeaderId === leader.id ? leader.fullBio : leader.desc}
+                    </p>
+                    
+                    <div className="team-minimal-card-footer">
+                      <div className="team-minimal-card-tags">
+                        {leader.tags.map((tag, idx) => (
                           <span key={idx} className="team-minimal-tag">{tag}</span>
                         ))}
-                        <button 
-                          type="button"
-                          className="team-minimal-bio-toggle"
-                          onClick={() => setExpandedPillarNum(expandedPillarNum === pillar.num ? null : pillar.num)}
-                        >
-                          {expandedPillarNum === pillar.num ? 'Show Less ↑' : 'Full Bio ↓'}
-                        </button>
                       </div>
+                      <button 
+                        type="button"
+                        className="team-minimal-bio-toggle"
+                        onClick={() => setExpandedLeaderId(expandedLeaderId === leader.id ? null : leader.id)}
+                      >
+                        {expandedLeaderId === leader.id ? 'Show Less ↑' : 'Full Bio ↓'}
+                      </button>
                     </div>
                   </div>
-                ))}
-              </div>
-
+                </div>
+              ))}
             </div>
           ) : (
             /* Whole Team & Plant Workforce Grid */

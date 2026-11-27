@@ -12264,55 +12264,81 @@ textarea.form-input {
   color: #888888;
 }
 
-/* 2-Column Minimal Showcase */
+/* 3 Equal Cards Leadership Grid */
 .team-minimal-grid {
   display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 44px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
   align-items: stretch;
   animation: teamFadeIn 0.35s ease;
 }
 
-/* Founder Card */
-.team-minimal-founder-card {
-  background: #fbfaf8;
+/* Equal Leadership Card */
+.team-minimal-card {
+  background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-.team-minimal-founder-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+.team-minimal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgba(201, 28, 28, 0.3);
 }
 
-.team-minimal-founder-img-box {
+.team-minimal-card-img-box {
   position: relative;
   width: 100%;
-  height: 380px;
+  height: 320px;
   overflow: hidden;
   background: #0f0f0f;
 }
 
-.team-minimal-founder-img {
+.team-minimal-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.team-minimal-founder-card:hover .team-minimal-founder-img {
-  transform: scale(1.03);
+.team-minimal-card:hover .team-minimal-card-img {
+  transform: scale(1.04);
 }
 
-.team-minimal-founder-badge {
+.team-minimal-card-img-overlay {
   position: absolute;
-  bottom: 16px;
-  left: 16px;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.68) 100%);
+  pointer-events: none;
+}
+
+.team-minimal-card-num {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-tech);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+
+.team-minimal-card-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
   background: rgba(10, 10, 10, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -12320,50 +12346,79 @@ textarea.form-input {
   font-family: var(--font-tech);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   padding: 6px 12px;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 2;
 }
 
-.team-minimal-founder-details {
-  padding: 26px 24px;
+.team-minimal-card-body {
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
-.team-minimal-founder-name {
+.team-minimal-card-role {
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--color-red);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.team-minimal-card-name {
   font-family: var(--font-headline);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
   color: #111111;
   margin: 0 0 4px 0;
+  line-height: 1.25;
 }
 
-.team-minimal-founder-tenure {
+.team-minimal-card-tenure {
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-red);
-  letter-spacing: 0.04em;
+  color: #666666;
   margin-bottom: 14px;
+  line-height: 1.4;
 }
 
-.team-minimal-founder-quote {
+.team-minimal-card-quote {
   margin: 0 0 14px 0;
-  padding: 0 0 0 14px;
+  padding: 0 0 0 12px;
   border-left: 2px solid var(--color-red);
   font-style: italic;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.55;
   color: #333333;
 }
 
-.team-minimal-founder-bio {
+.team-minimal-card-desc {
   font-size: 13px;
-  color: #666666;
+  color: #555555;
   line-height: 1.6;
-  margin: 0;
+  margin: 0 0 16px 0;
+  flex-grow: 1;
+}
+
+.team-minimal-card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.team-minimal-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 /* Right Column: Engineering Pillars */
@@ -12760,11 +12815,11 @@ textarea.form-input {
 
 @media (max-width: 1024px) {
   .team-minimal-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
-  .team-minimal-founder-img-box {
-    height: 340px;
+  .team-minimal-card-img-box {
+    height: 300px;
   }
   .team-dept-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -12785,6 +12840,13 @@ textarea.form-input {
 @media (max-width: 768px) {
   .about-team-minimal-section {
     padding: 70px 0;
+  }
+  .team-minimal-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .team-minimal-card-img-box {
+    height: 280px;
   }
   .team-minimal-tab-bar {
     width: 100%;
