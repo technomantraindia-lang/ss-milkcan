@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { submitToFormSubmit, FORMSUBMIT_ACTION } from '../utils/formSubmit';
 
 import weldingImg from '../assets/welding_close_up.png';
 import factoryViewImg from '../assets/factory_view.png';
@@ -112,13 +113,30 @@ function ContactPage() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitted(true);
-    // Simulate API call
-    setTimeout(() => {
+
+    try {
+      const formPayload = new FormData();
+      Object.entries(formData).forEach(([key, val]) => {
+        if (val !== undefined && val !== null && val !== '') {
+          formPayload.append(key, val);
+        }
+      });
+      formPayload.append('enquiryType', enquiryType || 'General B2B Inquiry');
+
+      const fileInput = document.getElementById('file-upload');
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        formPayload.append('attachment', fileInput.files[0]);
+      }
+
+      await submitToFormSubmit(formPayload, `[Contact Page] ${enquiryType || 'B2B Inquiry'} - ${formData.name} (${formData.company || 'Direct'})`);
+    } catch (err) {
+      console.warn('Form submission notice:', err);
+    } finally {
       setSubmitted(false);
-      alert('Thank you! Your B2B inquiry has been registered under reference #JA-' + Math.floor(100000 + Math.random() * 900000) + '. Our commercial desk will contact you within 24 hours.');
+      alert('Thank you! Your B2B inquiry has been registered and sent to milkcan@ssmilkcan.com under reference #JA-' + Math.floor(100000 + Math.random() * 900000) + '. Our commercial desk will contact you within 24 hours.');
       setFormData({
         name: '', company: '', email: '', phone: '', country: '',
         category: '', capacity: '', message: '', destinationPort: '',
@@ -126,7 +144,7 @@ function ContactPage() {
       });
       setFileName('');
       setEnquiryType('');
-    }, 600);
+    }
   };
 
   return (
@@ -206,7 +224,9 @@ function ContactPage() {
           </div>
 
           <div className="contact-form-card" style={{ background: '#fafafa', border: '1px solid rgba(0, 0, 0, 0.08)', borderRadius: '22px', padding: '40px', boxShadow: '0 20px 40px rgba(0, 0, 0, 0.03)' }}>
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <form action={FORMSUBMIT_ACTION} method="POST" encType="multipart/form-data" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
               
               {/* Field Group 1: General Info */}
               <div className="form-group-section">

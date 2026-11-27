@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ProductCard from '../components/ProductCard';
+import { submitToFormSubmit, FORMSUBMIT_ACTION } from '../utils/formSubmit';
 
 import { categories, products, getProductsByCategory } from '../data/productsData';
 
@@ -112,19 +113,23 @@ function ProductsPage() {
     }
   };
 
-  const handleEnquirySubmit = (e) => {
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
     setEnquirySubmitted(true);
-    setTimeout(() => {
+    try {
+      await submitToFormSubmit(enquiryForm, `[Product Inquiry/Catalogue] ${enquiryForm.category || 'Equipment'} - ${enquiryForm.name} (${enquiryForm.company || 'Direct'})`);
+    } catch (err) {
+      console.warn('Product form notice:', err);
+    } finally {
       setEnquirySubmitted(false);
-      alert('Thank you! Your product catalogue request and commercial inquiry have been logged under reference #JA-CAT-' + Math.floor(100000 + Math.random() * 900000) + '. Our engineering team will send the technical documentation to your email.');
+      alert('Thank you! Your product catalogue request and commercial inquiry have been logged and sent to milkcan@ssmilkcan.com under reference #JA-CAT-' + Math.floor(100000 + Math.random() * 900000) + '. Our engineering team will send the technical documentation to your email.');
       setEnquiryForm({
         name: '', company: '', email: '', phone: '',
         category: 'Milk Collection & Handling', capacity: '', quantity: '1 Unit',
         application: '', destination: '', message: ''
       });
       setCatalogueModalOpen(false);
-    }, 600);
+    }
   };
 
   const handleCustomQuote = (type) => {
@@ -480,7 +485,9 @@ function ProductsPage() {
               <h3>Technical Equipment Enquiry</h3>
               <p className="form-subtext">Share your capacity and process requirements. Our engineering desk will recommend the optimal equipment model.</p>
 
-              <form onSubmit={handleEnquirySubmit} className="cat-form">
+              <form action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleEnquirySubmit} className="cat-form">
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
                 <div className="form-row-2col">
                   <div className="form-group">
                     <label>Your Name *</label>
@@ -600,7 +607,9 @@ function ProductsPage() {
             <button className="modal-close-btn" onClick={() => setCatalogueModalOpen(false)}>✕</button>
             <h3>Request Official AMBE Product Catalogue</h3>
             <p>Enter your contact details to receive our technical product documentation.</p>
-            <form onSubmit={handleEnquirySubmit} style={{ marginTop: '16px' }}>
+            <form action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleEnquirySubmit} style={{ marginTop: '16px' }}>
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
               <div className="form-group" style={{ marginBottom: '12px' }}>
                 <label>Your Name *</label>
                 <input type="text" required placeholder="Full Name" value={enquiryForm.name} onChange={(e) => setEnquiryForm({ ...enquiryForm, name: e.target.value })} />

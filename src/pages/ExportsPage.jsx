@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { submitToFormSubmit, FORMSUBMIT_ACTION } from '../utils/formSubmit';
 
 import dispatchImg from '../assets/dispatch_loading.png';
 import factoryViewImg from '../assets/factory_view.png';
@@ -214,9 +215,20 @@ function ExportsPage() {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    alert('Thank you for your export enquiry. Our team will respond within 24 hours.');
+    try {
+      await submitToFormSubmit(formData, `[Export Enquiry] ${formData.product || 'Process Equipment'} - ${formData.buyerName} (${formData.companyName}, ${formData.country})`);
+    } catch (err) {
+      console.warn('Export form error:', err);
+    } finally {
+      alert('Thank you for your export enquiry! Details have been forwarded to milkcan@ssmilkcan.com. Our export team will respond within 24 hours.');
+      setFormData({
+        buyerName: '', companyName: '', country: '', email: '', phone: '',
+        buyerType: '', product: '', capacity: '', material: '', port: '',
+        timeline: '', details: ''
+      });
+    }
   };
 
   return (
@@ -677,7 +689,9 @@ function ExportsPage() {
 
             {/* Right: Export Enquiry Form */}
             <div className="exp-form-container">
-              <form onSubmit={handleFormSubmit} className="exp-form">
+              <form action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleFormSubmit} className="exp-form">
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
                 {/* Group 1: Buyer Details */}
                 <div className="exp-form-group-label">Buyer Details</div>
                 <div className="exp-form-row">

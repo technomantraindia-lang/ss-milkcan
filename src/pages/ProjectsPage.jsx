@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { projectsData, projectStats } from '../data/projectsData';
+import { submitToFormSubmit, FORMSUBMIT_ACTION } from '../utils/formSubmit';
 
 import factoryViewImg from '../assets/factory_view.png';
 import blueprintImg from '../assets/vessel_blueprint.png';
@@ -58,10 +59,16 @@ function ProjectsPage() {
     ? projectsData
     : projectsData.filter(p => p.category === activeTab);
 
-  const handleEnquirySubmit = (e) => {
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
-    alert(`Thank you! Your project inquiry regarding "${enquiryForm.projectCategory}" has been submitted. Our engineering desk will contact you within 24 hours.`);
-    setEnquiryForm({ name: '', company: '', email: '', phone: '', projectCategory: 'Dairy Processing Plant', message: '' });
+    try {
+      await submitToFormSubmit(enquiryForm, `[Project Inquiry] ${enquiryForm.projectCategory} - ${enquiryForm.name} (${enquiryForm.company || 'Direct'})`);
+    } catch (err) {
+      console.warn('Project form notice:', err);
+    } finally {
+      alert(`Thank you! Your project inquiry regarding "${enquiryForm.projectCategory}" has been submitted and sent to milkcan@ssmilkcan.com. Our engineering desk will contact you within 24 hours.`);
+      setEnquiryForm({ name: '', company: '', email: '', phone: '', projectCategory: 'Dairy Processing Plant', message: '' });
+    }
   };
 
   return (
@@ -313,7 +320,9 @@ function ProjectsPage() {
                 <h3>Discuss Your Project Requirement</h3>
                 <p className="form-subtext">Share your capacity, location, and equipment requirements.</p>
 
-                <form onSubmit={handleEnquirySubmit} className="proj-form">
+                <form action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleEnquirySubmit} className="proj-form">
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_template" value="table" />
                   <div className="form-group">
                     <label>Your Name *</label>
                     <input

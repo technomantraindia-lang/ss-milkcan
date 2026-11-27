@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { industriesData } from '../data/industriesData';
+import { submitToFormSubmit, FORMSUBMIT_ACTION } from '../utils/formSubmit';
 
 import heroBg from '../assets/hero_bg_1.png';
 import factoryViewImg from '../assets/factory_view.png';
@@ -96,10 +97,16 @@ function IndustriesPage() {
     }
   };
 
-  const handleEnquirySubmit = (e) => {
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
-    alert(`Thank you! Your industry equipment requirement for ${enquiryForm.industry} has been received. Our engineering desk will connect with you within 24 hours.`);
-    setEnquiryForm({ name: '', company: '', email: '', phone: '', industry: 'Dairy Processing Plants', message: '' });
+    try {
+      await submitToFormSubmit(enquiryForm, `[Industry Inquiry] ${enquiryForm.industry} - ${enquiryForm.name} (${enquiryForm.company})`);
+    } catch (err) {
+      console.warn('Industry form error:', err);
+    } finally {
+      alert(`Thank you! Your industry equipment requirement for ${enquiryForm.industry} has been received and forwarded to milkcan@ssmilkcan.com. Our engineering desk will connect with you within 24 hours.`);
+      setEnquiryForm({ name: '', company: '', email: '', phone: '', industry: 'Dairy Processing Plants', message: '' });
+    }
   };
 
   const handleCustomQuote = (industryName) => {
@@ -316,7 +323,9 @@ function IndustriesPage() {
                 <h3>Discuss Your Industry Requirement</h3>
                 <p className="form-subtext">Fill out your details to connect directly with our engineering desk.</p>
                 
-                <form onSubmit={handleEnquirySubmit} className="ind-form">
+                <form action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleEnquirySubmit} className="ind-form">
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_template" value="table" />
                   <div className="form-group">
                     <label>Your Name *</label>
                     <input

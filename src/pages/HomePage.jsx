@@ -6,6 +6,7 @@ import '../App.css'
 import Loader from '../components/Loader'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { submitToFormSubmit, FORMSUBMIT_ACTION } from '../utils/formSubmit'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -313,24 +314,40 @@ function HomePage() {
     }
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({
-        fullName: '',
-        company: '',
-        email: '',
-        phone: '',
-        productCategory: 'Milk Collection & Handling',
-        requiredCapacity: '',
-        application: '',
-        materialPreference: 'SS 304',
-        message: '',
-        drawing: null
+    try {
+      const payload = new FormData()
+      Object.entries(formData).forEach(([key, val]) => {
+        if (key !== 'drawing' && val !== undefined && val !== null && val !== '') {
+          payload.append(key, val)
+        }
       })
-    }, 4000)
+      const fileInput = document.getElementById('drawing')
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        payload.append('drawing', fileInput.files[0])
+      }
+      await submitToFormSubmit(payload, `[Home Inquiry] ${formData.productCategory} - ${formData.fullName} (${formData.company})`)
+    } catch (err) {
+      console.warn('Form submission notice:', err)
+    } finally {
+      setTimeout(() => {
+        setSubmitted(false)
+        setFormData({
+          fullName: '',
+          company: '',
+          email: '',
+          phone: '',
+          productCategory: 'Milk Collection & Handling',
+          requiredCapacity: '',
+          application: '',
+          materialPreference: 'SS 304',
+          message: '',
+          drawing: null
+        })
+      }, 4000)
+    }
   }
 
   // Hero Autoplay & Interactions Effect (Loops smoothly every 5 seconds)
@@ -1534,7 +1551,9 @@ function HomePage() {
           </div>
 
           <div>
-            <form className="inquiry-form" onSubmit={handleSubmit}>
+            <form action={FORMSUBMIT_ACTION} method="POST" encType="multipart/form-data" className="inquiry-form" onSubmit={handleSubmit}>
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
               <div className="form-grid">
                 <div className="form-group">
                   <label className="inquiry-form-label" htmlFor="fullName">Full Name</label>

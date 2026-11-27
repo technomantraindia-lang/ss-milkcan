@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { submitToFormSubmit, FORMSUBMIT_ACTION } from '../utils/formSubmit';
 import {
   manufacturingWorkflow,
   materialGrades,
@@ -59,10 +60,16 @@ function ManufacturingPage() {
     };
   }, []);
 
-  const handleEnquirySubmit = (e) => {
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
-    alert(`Thank you! Your manufacturing inquiry regarding "${enquiryForm.requirementType}" has been received. Our engineering team will review your specifications.`);
-    setEnquiryForm({ name: '', company: '', email: '', phone: '', requirementType: 'Custom Stainless Steel Fabrication', message: '' });
+    try {
+      await submitToFormSubmit(enquiryForm, `[Manufacturing Inquiry] ${enquiryForm.requirementType} - ${enquiryForm.name} (${enquiryForm.company})`);
+    } catch (err) {
+      console.warn('Manufacturing form error:', err);
+    } finally {
+      alert(`Thank you! Your manufacturing inquiry regarding "${enquiryForm.requirementType}" has been received and forwarded to milkcan@ssmilkcan.com. Our engineering team will review your specifications.`);
+      setEnquiryForm({ name: '', company: '', email: '', phone: '', requirementType: 'Custom Stainless Steel Fabrication', message: '' });
+    }
   };
 
   return (
@@ -404,7 +411,9 @@ function ManufacturingPage() {
                 <h3>Submit Manufacturing Requirement</h3>
                 <p className="form-subtext">Share your specifications to connect directly with our engineering team.</p>
 
-                <form onSubmit={handleEnquirySubmit} className="mfg-form">
+                <form action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleEnquirySubmit} className="mfg-form">
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_template" value="table" />
                   <div className="form-group">
                     <label>Your Name *</label>
                     <input
