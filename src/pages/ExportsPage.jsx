@@ -604,7 +604,7 @@ function ExportsPage() {
                   </div>
                 </div>
                 <div className="exp-case-body">
-                  <h3 style={{ fontFamily: 'var(--font-headline)', fontSize: '18px', fontWeight: 700, margin: '0 0 12px 0', lineHeight: 1.3 }}>
+                  <h3 style={{ fontFamily: 'var(--font-headline)', fontSize: '18px', fontWeight: 700, margin: '0 0 14px 0', lineHeight: 1.3 }}>
                     {cs.equipment}
                   </h3>
                   <div className="exp-case-meta">
@@ -616,14 +616,6 @@ function ExportsPage() {
                       <span className="exp-case-meta-label">Material</span>
                       <span className="exp-case-meta-val">{cs.material}</span>
                     </div>
-                  </div>
-                  <div style={{ marginTop: '14px' }}>
-                    <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#888', lineHeight: 1.55, margin: '0 0 6px 0' }}>
-                      <strong style={{ color: '#555' }}>Requirement:</strong> {cs.requirement}
-                    </p>
-                    <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#888', lineHeight: 1.55, margin: 0 }}>
-                      <strong style={{ color: '#555' }}>Solution:</strong> {cs.solution}
-                    </p>
                   </div>
                 </div>
               </div>
